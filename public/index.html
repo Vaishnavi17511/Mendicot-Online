@@ -1,0 +1,1740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mendicot | Royal Edition</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --gold:#e5c477;
+  --gold2:#a9823f;
+  --green:#16452f;
+  --dark:#091a12;
+  --wood:#56351f;
+  --cream:#fffdf5;
+}
+
+body{
+  min-height:100vh;
+  color:#fff;
+  font-family:Georgia,"Times New Roman",serif;
+  background:radial-gradient(ellipse at top,#244c37 0%,#091a12 78%);
+  padding:1px 0 30px;
+}
+
+button,select{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+
+#home{
+  width:min(520px,calc(100% - 28px));
+  margin:38px auto;
+  padding:30px;
+  background:linear-gradient(145deg,#214b35,#10271c);
+  border:2px solid #9c8046;
+  border-radius:22px;
+  box-shadow:0 20px 65px #0009;
+  text-align:center;
+}
+
+.logo{
+  font-size:42px;
+  color:var(--gold);
+  letter-spacing:8px;
+}
+
+h1{
+  color:var(--gold);
+  font-size:clamp(29px,6vw,39px);
+  letter-spacing:4px;
+  margin:8px 0;
+}
+
+.subtitle{color:#c6d0c3;margin-bottom:25px}
+
+.field{text-align:left;margin:17px 0}
+
+.field label{
+  display:block;
+  color:var(--gold);
+  margin-bottom:8px;
+  font-size:14px;
+}
+
+select{
+  width:100%;
+  padding:12px;
+  color:white;
+  background:#0e261a;
+  border:1px solid #8c7748;
+  border-radius:8px;
+}
+
+.primary-btn{
+  border:1px solid #f5db99;
+  background:linear-gradient(#f4d98d,#bd9446);
+  color:#30220d;
+  padding:11px 20px;
+  border-radius:9px;
+  font-weight:bold;
+  box-shadow:0 4px 12px #0004;
+  transition:.2s;
+}
+
+.primary-btn:hover:not(:disabled){
+  filter:brightness(1.1);
+  transform:translateY(-2px);
+}
+
+.primary-btn:disabled{opacity:.55;cursor:wait}
+.start-btn{width:100%;margin-top:16px}
+
+.screen{
+  max-width:1250px;
+  margin:auto;
+  padding:18px;
+}
+
+.header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:15px;
+}
+
+.header h2{color:var(--gold);letter-spacing:2px}
+
+.secondary-btn{
+  padding:9px 15px;
+  background:#244832;
+  border:1px solid #92794b;
+  border-radius:8px;
+  color:white;
+}
+
+.scoreboard{
+  display:flex;
+  justify-content:center;
+  gap:14px;
+  margin-bottom:17px;
+}
+
+.score-team{
+  width:190px;
+  padding:11px;
+  text-align:center;
+  border:1px solid #a28a54;
+  border-radius:12px;
+  background:#172e22;
+  box-shadow:0 5px 15px #0004;
+}
+
+.team-a{border-bottom:4px solid #67a8e9}
+.team-b{border-bottom:4px solid #e58b68}
+.score-team strong{color:var(--gold)}
+.score-number{font-size:27px;margin:5px}
+
+.table{
+  position:relative;
+  isolation:isolate;
+  min-height:520px;
+  padding:18px;
+  border:13px solid var(--wood);
+  border-radius:46%;
+  background:radial-gradient(ellipse,#39764e 0%,#205638 65%,#143d29 100%);
+  box-shadow:
+    inset 0 0 0 3px #a47c42,
+    inset 0 0 50px #061a0e,
+    0 15px 35px #0009,
+    0 0 0 3px #21150e;
+  overflow:hidden;
+}
+
+.table:after{
+  content:"MENDICOT";
+  position:absolute;
+  z-index:0;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  color:#ffffff12;
+  font-size:clamp(30px,7vw,65px);
+  letter-spacing:9px;
+  font-weight:bold;
+  pointer-events:none;
+}
+
+.seats{
+  position:absolute;
+  inset:0;
+  z-index:2;
+  pointer-events:none;
+}
+
+.player{
+  position:absolute;
+  transform:translate(-50%,-50%);
+  min-width:91px;
+  padding:8px 10px;
+  background:linear-gradient(145deg,#203c2b,#10261a);
+  border:2px solid #89764a;
+  border-radius:10px;
+  text-align:center;
+  font:12px Arial,sans-serif;
+  box-shadow:0 4px 12px #0006;
+  transition:border-color .2s,box-shadow .2s,transform .2s;
+  white-space:nowrap;
+}
+
+.player.active{
+  border-color:#ffe08a;
+  box-shadow:0 0 17px #f5d27a;
+  transform:translate(-50%,-50%) scale(1.08);
+}
+
+.player strong,.player small{display:block}
+.player small{margin-top:3px;color:#d8c58c}
+
+.trump-info{
+  position:relative;
+  z-index:3;
+  width:max-content;
+  max-width:90%;
+  margin:4px auto 0;
+  padding:8px 15px;
+  border-radius:20px;
+  background:#10271e;
+  border:1px solid #c2a45d;
+  text-align:center;
+  font:13px Arial,sans-serif;
+}
+
+.round-info{
+  position:relative;
+  z-index:3;
+  text-align:center;
+  color:#f0d99d;
+  margin:8px;
+  font:13px Arial,sans-serif;
+}
+
+.trick-area{
+  position:relative;
+  z-index:3;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:13px;
+  min-height:170px;
+  padding:10px;
+}
+
+.played-item{
+  text-align:center;
+  animation:cardFly .35s ease-out;
+}
+
+.played-by{
+  font:11px Arial,sans-serif;
+  margin-top:5px;
+  color:white;
+}
+
+.status{
+  position:relative;
+  z-index:3;
+  text-align:center;
+  color:#f6e2ae;
+  font:14px Arial,sans-serif;
+  min-height:22px;
+  margin:5px;
+}
+
+.card{
+  position:relative;
+  width:64px;
+  height:91px;
+  background:linear-gradient(135deg,#fff 0%,#f7f5ed 65%,#e9e5da 100%);
+  color:#111;
+  border:1px solid #c7c2b7;
+  border-radius:7px;
+  box-shadow:0 4px 9px #0005;
+  padding:5px;
+  text-align:left;
+  transition:transform .2s,box-shadow .2s;
+  font-family:Arial,sans-serif;
+  flex:none;
+}
+
+.card .rank{
+  font-size:17px;
+  font-weight:bold;
+  line-height:17px;
+}
+
+.card .suit{
+  display:block;
+  text-align:center;
+  font-size:27px;
+  margin-top:8px;
+}
+
+.card:after{
+  content:attr(data-rank) " " attr(data-suit);
+  position:absolute;
+  bottom:3px;
+  right:5px;
+  font-size:10px;
+  transform:rotate(180deg);
+  font-weight:bold;
+}
+
+.card.red{color:#c82735}
+.card.black{color:#151515}
+
+.card:hover:not(:disabled){
+  transform:translateY(-10px) scale(1.05);
+  box-shadow:0 9px 18px #0008;
+}
+
+.card:disabled{opacity:.38;cursor:not-allowed}
+
+.played-card{
+  width:75px;
+  height:105px;
+  pointer-events:none;
+}
+
+.hukum-reveal{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  padding:7px 10px;
+  border:2px solid #e5c477;
+  border-radius:10px;
+  background:#10271e;
+  animation:modalIn .25s ease-out;
+}
+
+.hukum-reveal .card{
+  width:49px;
+  height:69px;
+  pointer-events:none;
+}
+
+.hukum-reveal .card .rank{font-size:13px}
+.hukum-reveal .card .suit{font-size:20px;margin-top:4px}
+.hukum-reveal-label{
+  font:12px Arial,sans-serif;
+  color:#f0d99d;
+  line-height:1.5;
+}
+
+.hand-section{
+  margin-top:18px;
+  padding:16px;
+  background:linear-gradient(145deg,#183b29,#0f261b);
+  border:1px solid #826e43;
+  border-radius:14px;
+  box-shadow:0 8px 20px #0005;
+}
+
+.hand-heading{
+  text-align:center;
+  color:var(--gold);
+  margin-bottom:14px;
+}
+
+.hand{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:8px;
+}
+
+.action-area{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  margin-top:15px;
+  flex-wrap:wrap;
+}
+
+.message{
+  text-align:center;
+  color:#d4dfd4;
+  font:13px Arial,sans-serif;
+  margin-top:12px;
+  min-height:18px;
+}
+
+.overlay{
+  position:fixed;
+  inset:0;
+  z-index:20;
+  background:#000c;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  backdrop-filter:blur(4px);
+}
+
+.modal{
+  background:linear-gradient(145deg,#214832,#10271c);
+  border:2px solid #c5a35b;
+  border-radius:17px;
+  max-width:430px;
+  width:100%;
+  padding:27px;
+  text-align:center;
+  box-shadow:0 15px 55px #0009;
+  animation:modalIn .25s ease-out;
+}
+
+.modal h2{color:var(--gold);margin-bottom:12px}
+.modal p{
+  line-height:1.65;
+  color:#e0e5dc;
+  margin:12px 0;
+  white-space:pre-line;
+}
+
+.modal-buttons{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:18px;
+}
+
+@keyframes cardFly{
+  from{opacity:0;transform:translateY(-25px) scale(.82) rotate(-4deg)}
+  to{opacity:1;transform:translateY(0) scale(1) rotate(0)}
+}
+
+@keyframes deal{
+  from{opacity:0;transform:translateY(-24px) rotate(7deg)}
+  to{opacity:1;transform:translateY(0) rotate(0)}
+}
+
+@keyframes modalIn{
+  from{opacity:0;transform:translateY(10px) scale(.97)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+.dealing .card{animation:deal .3s ease-out backwards}
+
+@media(max-width:700px){
+  #home{margin:15px auto;padding:22px}
+  .screen{padding:9px}
+  .table{
+    min-height:430px;
+    border-width:8px;
+    border-radius:34%;
+    padding:8px;
+  }
+  .player{min-width:65px;padding:6px 5px;font-size:10px}
+  .card{width:48px;height:72px;padding:4px}
+  .card .rank{font-size:14px;line-height:14px}
+  .card .suit{font-size:20px;margin-top:5px}
+  .played-card{width:55px;height:80px}
+  .score-team{width:145px}
+  .hand{gap:5px}
+  .trick-area{min-height:140px;gap:8px}
+}
+
+@media(max-width:390px){
+  .table{min-height:400px}
+  .player{min-width:58px;font-size:9px}
+  .score-team{width:132px}
+  .card{width:43px;height:66px}
+  .card .suit{font-size:18px}
+}
+.online-panel,.lobby-card{margin-top:18px;padding:18px;background:linear-gradient(145deg,#183b29,#0f261b);border:1px solid #a28a54;border-radius:14px;text-align:left}
+.online-panel input,.lobby-card input{width:100%;padding:12px;color:white;background:#0e261a;border:1px solid #8c7748;border-radius:8px;font:15px Arial,sans-serif}
+.online-buttons{display:flex;gap:10px;flex-wrap:wrap}.online-buttons button{flex:1;min-width:150px}
+.lobby-card{max-width:650px;margin:20px auto;text-align:center;padding:25px}.room-code-label{color:var(--gold);font:12px Arial,sans-serif;letter-spacing:3px}.room-code{font:bold 38px Arial,sans-serif;letter-spacing:8px;color:#ffe08a;margin:10px}.lobby-meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:22px 0 12px;color:#f0d99d;font:14px Arial,sans-serif}.lobby-players{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:9px;margin:15px 0}.lobby-player{padding:12px;background:#0c2117;border:1px solid #78663f;border-radius:9px;text-align:left;font:13px Arial,sans-serif}.lobby-player small{display:block;color:#d8c58c;margin-top:4px}.lobby-player.disconnected{opacity:.55;border-style:dashed}.host-settings{max-width:360px;margin:20px auto}.host-settings .field{text-align:left}.host-settings select{width:100%}
+@media(max-width:500px){.room-code{font-size:30px;letter-spacing:5px}.lobby-card{padding:16px}}
+</style>
+</head>
+
+<body>
+
+<section id="home">
+  <div class="logo">♠ ♥ ♦ ♣</div>
+  <h1>MENDICOT</h1>
+  <p class="subtitle">Royal Edition · Classic Card Game</p>
+
+  <div class="field">
+    <label for="playerCount">Number of Players</label>
+    <select id="playerCount">
+      <option value="4">4 Players</option>
+      <option value="6">6 Players</option>
+      <option value="8">8 Players</option>
+    </select>
+  </div>
+
+  <div class="field">
+    <label for="gameMode">Game Mode</label>
+    <select id="gameMode">
+      <option value="bot">Play Against Computer</option>
+      <option value="local">Local Multiplayer</option>
+      <option value="online">Online Multiplayer</option>
+    </select>
+  </div>
+
+  <div class="field" id="trumpField">
+    <label for="trumpMode">Hukum / Trump Mode</label>
+    <select id="trumpMode">
+      <option value="closed">Closed Hukum</option>
+      <option value="cut">Cut Hukum</option>
+    </select>
+  </div>
+
+  <div id="onlineSetup" class="online-panel hidden">
+    <div class="field"><label for="onlineName">Your Player Name</label><input id="onlineName" maxlength="20" autocomplete="nickname" placeholder="Enter your name"></div>
+    <div class="field"><label for="roomCodeInput">Room Code (to join)</label><input id="roomCodeInput" maxlength="6" autocapitalize="characters" placeholder="6-character code"></div>
+    <div class="online-buttons"><button class="primary-btn" id="createRoomBtn">Create Private Room</button><button class="secondary-btn" id="joinRoomBtn">Join Room</button></div>
+    <p class="message" id="onlineHomeMessage" aria-live="polite"></p>
+  </div>
+
+  <button class="primary-btn start-btn" id="startBtn">Start Game</button>
+</section>
+
+<section id="lobby" class="screen hidden">
+  <div class="header"><h2>♠ PRIVATE GAME ROOM</h2><button class="secondary-btn" id="leaveRoomBtn">Leave Room</button></div>
+  <div class="lobby-card">
+    <div class="room-code-label">ROOM CODE</div><div id="roomCodeDisplay" class="room-code">------</div>
+    <p>Share this code with your friends so they can join your table.</p>
+    <div class="lobby-meta"><span id="lobbyCount">0 / 4 players</span><span id="lobbyHost">Host: —</span></div>
+    <div id="lobbyPlayers" class="lobby-players"></div>
+    <div id="hostSettings" class="host-settings hidden">
+      <div class="field"><label for="onlinePlayerCount">Number of Players</label><select id="onlinePlayerCount"><option value="4">4 Players</option><option value="6">6 Players</option><option value="8">8 Players</option></select></div>
+      <div class="field"><label for="onlineTrumpMode">Hukum Mode</label><select id="onlineTrumpMode"><option value="closed">Closed Hukum</option><option value="cut">Cut Hukum</option></select></div>
+      <button class="primary-btn start-btn" id="hostStartBtn">Start Game</button>
+    </div>
+    <p id="lobbyMessage" class="message" aria-live="polite">Waiting for players…</p>
+  </div>
+</section>
+
+<section id="game" class="screen hidden">
+  <div class="header">
+    <h2>♠ MENDICOT</h2>
+    <button class="secondary-btn" id="newGameBtn">New Game</button>
+  </div>
+
+  <div class="scoreboard">
+    <div class="score-team team-a">
+      <strong>TEAM A</strong>
+      <div class="score-number" id="scoreA">0 / 4</div>
+      <small id="tricksA">0 tricks</small>
+    </div>
+
+    <div class="score-team team-b">
+      <strong>TEAM B</strong>
+      <div class="score-number" id="scoreB">0 / 4</div>
+      <small id="tricksB">0 tricks</small>
+    </div>
+  </div>
+
+  <div class="table">
+    <div class="trump-info" id="trumpInfo"></div>
+    <div class="round-info" id="roundInfo"></div>
+    <div class="seats" id="players"></div>
+    <div class="trick-area" id="trickArea"></div>
+    <div class="status" id="status"></div>
+  </div>
+
+  <div class="hand-section">
+    <h3 class="hand-heading" id="handHeading">Your Cards</h3>
+    <div class="hand" id="hand"></div>
+    <div class="action-area" id="actions"></div>
+    <div class="message" id="message"></div>
+  </div>
+</section>
+
+<div id="overlay" class="overlay hidden">
+  <div class="modal" id="modal"></div>
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script>
+"use strict";
+
+/* ==========================================
+   GAME CONSTANTS
+========================================== */
+
+const SUITS = [
+  {symbol:"♠",color:"black",name:"Spades"},
+  {symbol:"♥",color:"red",name:"Hearts"},
+  {symbol:"♦",color:"red",name:"Diamonds"},
+  {symbol:"♣",color:"black",name:"Clubs"}
+];
+
+const RANKS = [
+  "2","3","4","5","6","7","8",
+  "9","10","J","Q","K","A"
+];
+
+const VALUE = {
+  "2":2,"3":3,"4":4,"5":5,"6":6,"7":7,
+  "8":8,"9":9,"10":10,"J":11,"Q":12,
+  "K":13,"A":14
+};
+
+/*
+  The standard deck is fully dealt to preserve the required
+  hand sizes. Closed Hukum therefore uses a separate,
+  non-playable reserve indicator rather than taking a card
+  from a player's hand or duplicating a playable card.
+
+  The reserve indicator identifies the selected suit only.
+  It is not part of the 52/48-card playing deck.
+*/
+
+let state = null;
+let botTimer = null;
+let transitionTimer = null;
+let dealingTimer = null;
+
+
+/* ==========================================
+   TIMER MANAGEMENT
+========================================== */
+
+function clearGameTimers(){
+  clearTimeout(botTimer);
+  clearTimeout(transitionTimer);
+  clearTimeout(dealingTimer);
+
+  botTimer = null;
+  transitionTimer = null;
+  dealingTimer = null;
+}
+
+
+/* ==========================================
+   DECK AND SHUFFLE
+========================================== */
+
+function shuffle(cards){
+  const a = [...cards];
+
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+
+  return a;
+}
+
+function createDeck(count){
+  const deck = [];
+
+  SUITS.forEach(suit=>{
+    RANKS.forEach(rank=>{
+      if(count>4 && rank==="2") return;
+
+      deck.push({
+        id:rank+suit.symbol,
+        rank,
+        suit:suit.symbol,
+        color:suit.color
+      });
+    });
+  });
+
+  return shuffle(deck);
+}
+
+function totalTricks(){
+  return state.count===4 ? 13 :
+         state.count===6 ? 8 : 6;
+}
+
+
+/* ==========================================
+   CLOSED HUKUM RESERVE
+========================================== */
+
+function createHukumReserve(){
+  return SUITS.map(suit=>({
+    id:"HUKUM-"+suit.symbol,
+    rank:"HUKUM",
+    suit:suit.symbol,
+    color:suit.color,
+    isReserveIndicator:true
+  }));
+}
+
+function chooseClosedHukum(){
+  if(!state || state.trumpEstablished) return;
+
+  const available = state.hukumReserve.filter(
+    marker=>!state.usedReserveMarkers.includes(marker.id)
+  );
+
+  if(!available.length) return;
+
+  const selected = available[
+    Math.floor(Math.random()*available.length)
+  ];
+
+  state.usedReserveMarkers.push(selected.id);
+  state.trumpSuit = selected.suit;
+  state.trumpEstablished = true;
+  state.hukumReveal = selected;
+
+  state.message =
+    "The system has revealed the Closed Hukum: "+
+    selected.suit;
+}
+
+
+/* ==========================================
+   START GAME
+========================================== */
+
+function startGame(){
+  clearGameTimers();
+
+  const count = Number(
+    document.getElementById("playerCount").value
+  );
+
+  const mode = document.getElementById("gameMode").value;
+  const trumpMode = document.getElementById("trumpMode").value;
+
+  const deck = createDeck(count);
+  const hands = Array.from({length:count},()=>[]);
+
+  // Deal every playable card exactly once.
+  deck.forEach((card,index)=>{
+    hands[index%count].push(card);
+  });
+
+  const players = hands.map((hand,index)=>({
+    id:index,
+    name:mode==="bot"
+      ? (index===0 ? "You" : "Computer "+index)
+      : "Player "+(index+1),
+    team:index%2===0 ? "A" : "B",
+    hand,
+    isBot:mode==="bot" && index!==0
+  }));
+
+  const first = Math.floor(Math.random()*count);
+
+  state = {
+    count,
+    mode,
+    trumpMode,
+    players,
+
+    current:first,
+    trick:[],
+    leadSuit:null,
+
+    trumpSuit:null,
+    trumpEstablished:false,
+
+    hukumReserve:createHukumReserve(),
+    usedReserveMarkers:[],
+    hukumReveal:null,
+
+    completedTricks:0,
+
+    scores:{
+      A:{tens:0,tricks:0},
+      B:{tens:0,tricks:0}
+    },
+
+    phase:"playing",
+    ready:mode==="bot" ? first===0 : false,
+    busy:false,
+    lastTrickWinner:null,
+
+    message:players[first].name+" plays first."
+  };
+
+  document.getElementById("home").classList.add("hidden");
+  document.getElementById("game").classList.remove("hidden");
+  document.getElementById("overlay").classList.add("hidden");
+
+  render(true);
+  schedulePlay();
+}
+
+
+/* ==========================================
+   TURN MANAGEMENT
+
+   The seat index increases clockwise on screen.
+   Decreasing the index moves anticlockwise.
+
+   The next player is therefore the player seated
+   to the right in the anticlockwise sequence.
+========================================== */
+
+function currentPlayer(){
+  return state.players[state.current];
+}
+
+function nextPlayer(index){
+  return (index-1+state.count)%state.count;
+}
+
+
+/* ==========================================
+   LEGAL CARD CHECKING
+========================================== */
+
+function getLegalCards(player){
+  if(!state.leadSuit){
+    return player.hand;
+  }
+
+  const matching = player.hand.filter(
+    card=>card.suit===state.leadSuit
+  );
+
+  return matching.length ? matching : player.hand;
+}
+
+function hasLeadingSuit(player){
+  return !!state.leadSuit &&
+    player.hand.some(card=>card.suit===state.leadSuit);
+}
+
+
+/* ==========================================
+   HUMAN CARD PLAY
+========================================== */
+
+function playCard(id){
+  if(
+    !state ||
+    state.phase!=="playing" ||
+    state.busy ||
+    !state.ready
+  ) return;
+
+  const player = currentPlayer();
+
+  if(player.isBot) return;
+
+  const card = player.hand.find(c=>c.id===id);
+  if(!card) return;
+
+  const legal = getLegalCards(player);
+
+  if(!legal.some(c=>c.id===id)){
+    state.message="You must follow the leading suit!";
+    render();
+    return;
+  }
+
+  finishPlay(id);
+}
+
+
+/* ==========================================
+   FINISH CARD PLAY
+========================================== */
+
+function finishPlay(id){
+  if(
+    !state ||
+    state.phase!=="playing" ||
+    state.busy
+  ) return;
+
+  const player = currentPlayer();
+  const card = player.hand.find(c=>c.id===id);
+
+  if(!card) return;
+
+  // Enforce follow-suit rules for both human and AI.
+  if(!getLegalCards(player).some(c=>c.id===id)){
+    return;
+  }
+
+  const isFirstCard = state.trick.length===0;
+  const isCut = !isFirstCard && card.suit!==state.leadSuit;
+  const wasVoid = !isFirstCard && !hasLeadingSuit(player);
+
+  if(isFirstCard){
+    state.leadSuit=card.suit;
+  }
+
+  /*
+    CUT HUKUM:
+    The actual off-suit card played by the player
+    establishes trump. This is separate from Closed Hukum.
+  */
+  if(
+    state.trumpMode==="cut" &&
+    isCut &&
+    wasVoid &&
+    !state.trumpEstablished
+  ){
+    state.trumpSuit=card.suit;
+    state.trumpEstablished=true;
+    state.hukumReveal=card;
+
+    state.message=
+      "Cut Hukum established by "+player.name+
+      ": "+card.rank+card.suit;
+  }
+
+  /*
+    CLOSED HUKUM:
+    When a player is void in the leading suit, the system
+    automatically selects a suit from its separate reserve.
+    The player's played card is not used as the reserve card.
+  */
+  if(
+    state.trumpMode==="closed" &&
+    isCut &&
+    wasVoid &&
+    !state.trumpEstablished
+  ){
+    chooseClosedHukum();
+  }
+
+  // Remove the exact card from the player's hand.
+  player.hand=player.hand.filter(c=>c.id!==id);
+
+  // Add it to the current trick.
+  state.trick.push({
+    playerId:player.id,
+    card
+  });
+
+  state.ready=false;
+  state.busy=true;
+
+  render();
+
+  transitionTimer=setTimeout(()=>{
+    if(!state) return;
+
+    state.busy=false;
+
+    if(state.trick.length===state.count){
+      state.phase="trickComplete";
+      calculateWinner();
+      render();
+      schedulePlay();
+      return;
+    }
+
+    state.current=nextPlayer(state.current);
+
+    if(state.mode==="local"){
+      state.ready=false;
+      state.message=
+        "Pass the device to "+currentPlayer().name+".";
+    }else{
+      state.ready=state.current===0;
+      state.message=currentPlayer().isBot
+        ? currentPlayer().name+" is thinking..."
+        : "Your turn!";
+    }
+
+    render();
+    schedulePlay();
+  },350);
+}
+
+
+/* ==========================================
+   TRICK WINNER COMPARISON
+========================================== */
+
+function cardBeats(candidate,incumbent){
+  const c=candidate.card;
+  const b=incumbent.card;
+
+  const trump=state.trumpSuit;
+
+  const cTrump=!!trump && c.suit===trump;
+  const bTrump=!!trump && b.suit===trump;
+
+  // A trump card beats a non-trump card.
+  if(cTrump!==bTrump){
+    return cTrump;
+  }
+
+  // If both are trump, compare their ranks.
+  if(cTrump && bTrump){
+    return VALUE[c.rank]>VALUE[b.rank];
+  }
+
+  const cLed=c.suit===state.leadSuit;
+  const bLed=b.suit===state.leadSuit;
+
+  // A leading-suit card beats an off-suit non-trump.
+  if(cLed!==bLed){
+    return cLed;
+  }
+
+  // Compare ranks only when both cards are in the led suit.
+  if(cLed && bLed){
+    return VALUE[c.rank]>VALUE[b.rank];
+  }
+
+  // Two off-suit non-trump cards cannot beat the leader.
+  return false;
+}
+
+
+/* ==========================================
+   CALCULATE TRICK WINNER
+========================================== */
+
+function calculateWinner(){
+  if(!state.trick.length) return;
+
+  let winning=state.trick[0];
+
+  for(let i=1;i<state.trick.length;i++){
+    if(cardBeats(state.trick[i],winning)){
+      winning=state.trick[i];
+    }
+  }
+
+  const winner=state.players[winning.playerId];
+  const team=winner.team;
+
+  /*
+    The team winning the trick collects all cards in that
+    trick, including any 10s played by either team.
+  */
+  state.scores[team].tricks++;
+
+  state.scores[team].tens+=state.trick.filter(
+    play=>play.card.rank==="10"
+  ).length;
+
+  // Trick winner leads the next trick.
+  state.current=winner.id;
+  state.lastTrickWinner=winner.id;
+  state.completedTricks++;
+
+  state.message=winner.name+" wins the trick!";
+}
+
+
+/* ==========================================
+   NEXT TRICK
+========================================== */
+
+function nextTrick(){
+  if(
+    !state ||
+    state.phase!=="trickComplete" ||
+    state.busy
+  ) return;
+
+  if(state.completedTricks>=totalTricks()){
+    endGame();
+    return;
+  }
+
+  state.trick=[];
+  state.leadSuit=null;
+  state.phase="playing";
+  state.busy=false;
+
+  if(state.mode==="local"){
+    state.ready=false;
+  }else{
+    state.ready=state.current===0;
+  }
+
+  state.message=
+    currentPlayer().name+" leads the next trick.";
+
+  render();
+  schedulePlay();
+}
+
+
+/* ==========================================
+   COMPUTER AI
+========================================== */
+
+function chooseBotCard(player){
+  const legal=getLegalCards(player);
+
+  const sortLow=(a,b)=>VALUE[a.rank]-VALUE[b.rank];
+
+  // If leading, play the lowest legal card.
+  if(!state.leadSuit){
+    return [...legal].sort(sortLow)[0];
+  }
+
+  // Always follow the leading suit if possible.
+  const following=player.hand.filter(
+    card=>card.suit===state.leadSuit
+  );
+
+  if(following.length){
+    return [...following].sort(sortLow)[0];
+  }
+
+  // Player is void. If trump exists, prefer a low trump.
+  if(state.trumpEstablished){
+    const trumps=legal.filter(
+      card=>card.suit===state.trumpSuit
+    );
+
+    if(trumps.length){
+      return [...trumps].sort(sortLow)[0];
+    }
+  }
+
+  /*
+    No legal leading-suit card exists.
+    In Closed Hukum, finishPlay automatically establishes
+    Hukum from the reserve.
+    In Cut Hukum, the played off-suit card establishes it.
+  */
+  return [...legal].sort(sortLow)[0];
+}
+
+
+/* ==========================================
+   BOT TURN SCHEDULER
+========================================== */
+
+function schedulePlay(){
+  clearTimeout(botTimer);
+
+  if(!state || state.busy) return;
+
+  if(state.phase==="trickComplete"){
+    if(state.mode==="bot"){
+      botTimer=setTimeout(nextTrick,1250);
+    }
+    return;
+  }
+
+  if(state.phase!=="playing") return;
+
+  if(currentPlayer().isBot){
+    botTimer=setTimeout(botPlay,700);
+  }
+}
+
+function botPlay(){
+  if(
+    !state ||
+    state.phase!=="playing" ||
+    state.busy
+  ) return;
+
+  const player=currentPlayer();
+
+  if(!player.isBot) return;
+
+  const card=chooseBotCard(player);
+
+  if(card){
+    finishPlay(card.id);
+  }
+}
+
+
+/* ==========================================
+   LOCAL MULTIPLAYER READY
+========================================== */
+
+function readyPlayer(){
+  if(
+    !state ||
+    state.mode!=="local" ||
+    state.phase!=="playing" ||
+    state.busy ||
+    currentPlayer().isBot
+  ) return;
+
+  state.ready=true;
+  state.message=currentPlayer().name+"'s turn.";
+
+  render();
+  schedulePlay();
+}
+
+
+/* ==========================================
+   END GAME AND SCORING
+========================================== */
+
+function endGame(){
+  if(!state || state.phase==="finished") return;
+
+  state.phase="finished";
+
+  const A=state.scores.A;
+  const B=state.scores.B;
+
+  let winner=null;
+  let result="";
+
+  // Three or four tens wins immediately.
+  if(A.tens>=3){
+    winner="A";
+    result=A.tens===4
+      ? "MENDICOT! Team A collected all four tens."
+      : "Team A wins with "+A.tens+" tens.";
+  }
+  else if(B.tens>=3){
+    winner="B";
+    result=B.tens===4
+      ? "MENDICOT! Team B collected all four tens."
+      : "Team B wins with "+B.tens+" tens.";
+  }
+  // If each team collected two tens, compare tricks.
+  else if(A.tens===2 && B.tens===2){
+    if(A.tricks>B.tricks){
+      winner="A";
+      result="Both teams collected two tens. Team A wins on tricks.";
+    }
+    else if(B.tricks>A.tricks){
+      winner="B";
+      result="Both teams collected two tens. Team B wins on tricks.";
+    }
+    else{
+      result="Both teams collected two tens and the same number of tricks. The game is a draw.";
+    }
+  }
+  else if(A.tricks>B.tricks){
+    winner="A";
+    result="Team A wins on tricks.";
+  }
+  else if(B.tricks>A.tricks){
+    winner="B";
+    result="Team B wins on tricks.";
+  }
+  else{
+    result="The game is a draw.";
+  }
+
+  // Whitewash: one team wins every trick in the round.
+  const whitewash=!!winner &&
+    state.scores[winner].tricks===totalTricks();
+
+  const details=
+    result+
+    "\n\nTeam A: "+A.tens+" tens, "+A.tricks+" tricks"+
+    "\nTeam B: "+B.tens+" tens, "+B.tricks+" tricks"+
+    (whitewash
+      ? "\n\n★ WHITEWASH! Team "+winner+
+        " won all "+totalTricks()+" tricks."
+      : "");
+
+  render();
+
+  showModal(
+    winner ? "🏆 Team "+winner+" Wins!" : "Game Draw!",
+    details,
+    [
+      {text:"Play Again",action:startGame},
+      {text:"Home",action:backHome}
+    ]
+  );
+}
+
+
+/* ==========================================
+   RENDER PLAYERS AROUND TABLE
+========================================== */
+
+function renderPlayers(){
+  const container=document.getElementById("players");
+  container.innerHTML="";
+
+  const n=state.count;
+
+  state.players.forEach((player,index)=>{
+    /*
+      Visual seat indices increase clockwise.
+      Actual turn progression decreases the index,
+      so the next player is anticlockwise.
+    */
+    const angle=(-Math.PI/2)+(index*2*Math.PI/n);
+
+    const x=50+43*Math.cos(angle);
+    const y=50+40*Math.sin(angle);
+
+    const div=document.createElement("div");
+
+    div.className="player"+
+      (player.id===state.current ? " active" : "");
+
+    div.style.left=x+"%";
+    div.style.top=y+"%";
+
+    const strong=document.createElement("strong");
+    strong.textContent=player.name;
+
+    const team=document.createElement("small");
+    team.textContent="Team "+player.team;
+
+    const count=document.createElement("small");
+    count.textContent="🂠 "+(player.handCount!==undefined?player.handCount:player.hand.length)+" cards";
+
+    div.append(strong,team,count);
+    container.appendChild(div);
+  });
+}
+
+
+/* ==========================================
+   RENDER SCORES
+========================================== */
+
+function renderScores(){
+  const A=state.scores.A;
+  const B=state.scores.B;
+
+  document.getElementById("scoreA").textContent=A.tens+" / 4";
+  document.getElementById("scoreB").textContent=B.tens+" / 4";
+
+  document.getElementById("tricksA").textContent=A.tricks+" tricks";
+  document.getElementById("tricksB").textContent=B.tricks+" tricks";
+}
+
+
+/* ==========================================
+   RENDER HUKUM
+========================================== */
+
+function renderTrump(){
+  let label;
+
+  if(!state.trumpEstablished){
+    label=state.trumpMode==="closed"
+      ? "♛ Closed Hukum · Awaiting automatic reveal"
+      : "♛ Cut Hukum · Awaiting first cut";
+  }else{
+    label=state.trumpMode==="closed"
+      ? "♛ Closed Hukum · Active Trump "+state.trumpSuit
+      : "♛ Cut Hukum · Active Trump "+state.trumpSuit;
+  }
+
+  document.getElementById("trumpInfo").textContent=label;
+}
+
+
+/* ==========================================
+   CREATE CARD ELEMENT
+========================================== */
+
+function createCardElement(card,extraClass=""){
+  const element=document.createElement("div");
+
+  element.className="card "+card.color+" "+extraClass;
+  element.dataset.rank=card.rank;
+  element.dataset.suit=card.suit;
+
+  const rank=document.createElement("span");
+  rank.className="rank";
+  rank.textContent=card.rank==="HUKUM" ? "★" : card.rank;
+
+  const suit=document.createElement("span");
+  suit.className="suit";
+  suit.textContent=card.suit;
+
+  element.append(rank,suit);
+
+  return element;
+}
+
+
+/* ==========================================
+   RENDER PLAYED CARDS AND HUKUM REVEAL
+========================================== */
+
+function renderTrick(){
+  const area=document.getElementById("trickArea");
+  area.innerHTML="";
+
+  /*
+    Show the Hukum indicator separately from normal played
+    cards. It is a reserve indicator, not a card removed
+    from the playable deck.
+  */
+  if(state.hukumReveal){
+    const reveal=document.createElement("div");
+    reveal.className="hukum-reveal";
+
+    reveal.appendChild(
+      createCardElement(state.hukumReveal)
+    );
+
+    const label=document.createElement("div");
+    label.className="hukum-reveal-label";
+    label.textContent=
+      state.trumpMode==="closed"
+        ? "SYSTEM HUKUM REVEAL\nTrump: "+state.trumpSuit
+        : "CUT HUKUM REVEAL\nTrump: "+state.trumpSuit;
+
+    area.append(reveal,label);
+  }
+
+  state.trick.forEach(play=>{
+    const item=document.createElement("div");
+    item.className="played-item";
+
+    const card=createCardElement(play.card,"played-card");
+
+    const by=document.createElement("div");
+    by.className="played-by";
+    by.textContent=state.players[play.playerId].name;
+
+    item.append(card,by);
+    area.appendChild(item);
+  });
+}
+
+
+/* ==========================================
+   RENDER PLAYER HAND
+========================================== */
+
+function renderHand(){
+  const hand=document.getElementById("hand");
+  const heading=document.getElementById("handHeading");
+  const message=document.getElementById("message");
+
+  hand.innerHTML="";
+
+  const player=currentPlayer();
+
+  heading.textContent=state.mode==="local"
+    ? player.name+"'s Cards"
+    : "Your Cards";
+
+  if(state.phase==="finished"){
+    message.textContent="Game completed.";
+    return;
+  }
+
+  if(state.phase==="trickComplete"){
+    message.textContent=
+      "Trick complete. Winner: "+
+      state.players[state.current].name;
+    return;
+  }
+
+  // Local multiplayer: hide the hand until the player is ready.
+  if(state.mode==="local" && !state.ready){
+    message.textContent=
+      "Cards are hidden. Pass the device to "+
+      player.name+" and press Ready.";
+    return;
+  }
+
+  if(state.mode==="bot" && !state.ready){
+    message.textContent=player.isBot
+      ? "Computer is playing..."
+      : "Your turn is next.";
+    return;
+  }
+
+  if(player.isBot){
+    message.textContent="Computer is playing...";
+    return;
+  }
+
+  message.textContent=state.busy
+    ? "Card played..."
+    : "Choose a card to play.";
+
+  const legal=getLegalCards(player);
+
+  const sorted=[...player.hand].sort((a,b)=>
+    SUITS.findIndex(s=>s.symbol===a.suit)-
+    SUITS.findIndex(s=>s.symbol===b.suit) ||
+    VALUE[b.rank]-VALUE[a.rank]
+  );
+
+  sorted.forEach((card,index)=>{
+    const btn=document.createElement("button");
+
+    btn.className="card "+card.color;
+    btn.style.animationDelay=(index*.025)+"s";
+    btn.dataset.rank=card.rank;
+    btn.dataset.suit=card.suit;
+
+    const valid=legal.some(c=>c.id===card.id);
+    btn.disabled=!valid || state.busy;
+
+    const rank=document.createElement("span");
+    rank.className="rank";
+    rank.textContent=card.rank;
+
+    const suit=document.createElement("span");
+    suit.className="suit";
+    suit.textContent=card.suit;
+
+    btn.append(rank,suit);
+    btn.addEventListener("click",()=>playCard(card.id));
+
+    hand.appendChild(btn);
+  });
+}
+
+
+/* ==========================================
+   RENDER ACTION BUTTONS
+========================================== */
+
+function renderActions(){
+  const actions=document.getElementById("actions");
+  actions.innerHTML="";
+
+  if(state.phase==="finished") return;
+
+  if(state.phase==="trickComplete"){
+    if(state.mode==="local"){
+      const btn=document.createElement("button");
+      btn.className="primary-btn";
+      btn.textContent="Next Trick";
+      btn.disabled=state.busy;
+      btn.addEventListener("click",nextTrick);
+      actions.appendChild(btn);
+    }
+    return;
+  }
+
+  if(state.mode==="local" && !state.ready){
+    const btn=document.createElement("button");
+    btn.className="primary-btn";
+    btn.textContent="I'm Ready – Show Cards";
+    btn.addEventListener("click",readyPlayer);
+    actions.appendChild(btn);
+  }
+}
+
+
+/* ==========================================
+   MAIN RENDER FUNCTION
+========================================== */
+
+function render(dealing=false){
+  if(!state) return;
+
+  renderPlayers();
+  renderScores();
+  renderTrump();
+  renderTrick();
+  renderHand();
+  renderActions();
+
+  document.getElementById("roundInfo").textContent=
+    "Trick "+
+    Math.min(state.completedTricks+1,totalTricks())+
+    " of "+
+    totalTricks();
+
+  document.getElementById("status").textContent=state.message;
+
+  const hand=document.getElementById("hand");
+  hand.classList.toggle("dealing",dealing);
+
+  if(dealing){
+    clearTimeout(dealingTimer);
+
+    dealingTimer=setTimeout(()=>{
+      hand.classList.remove("dealing");
+    },500);
+  }
+}
+
+
+/* ==========================================
+   RESULT MODAL
+========================================== */
+
+function showModal(title,message,buttons){
+  const overlay=document.getElementById("overlay");
+  const modal=document.getElementById("modal");
+
+  modal.innerHTML="";
+
+  const h=document.createElement("h2");
+  h.textContent=title;
+
+  const p=document.createElement("p");
+  p.textContent=message;
+
+  const area=document.createElement("div");
+  area.className="modal-buttons";
+
+  modal.append(h,p,area);
+
+  buttons.forEach(item=>{
+    const btn=document.createElement("button");
+    btn.className="primary-btn";
+    btn.textContent=item.text;
+
+    btn.addEventListener("click",()=>{
+      overlay.classList.add("hidden");
+      item.action();
+    });
+
+    area.appendChild(btn);
+  });
+
+  overlay.classList.remove("hidden");
+}
+
+
+/* ==========================================
+   RETURN HOME / RESET GAME
+========================================== */
+
+function backHome(){
+  clearGameTimers();
+
+  state=null;
+
+  document.getElementById("game").classList.add("hidden");
+  document.getElementById("overlay").classList.add("hidden");
+  document.getElementById("home").classList.remove("hidden");
+}
+
+
+/* ==========================================
+   BUTTON EVENT LISTENERS
+========================================== */
+
+/* ==========================================
+   ONLINE MULTIPLAYER CLIENT
+   The server is authoritative. This browser receives
+   only its own hand and opponents' card counts.
+========================================== */
+let socket = null;
+let onlineRoomCode = localStorage.getItem("mendicotRoomCode") || null;
+let onlinePlayerId = null;
+let onlineSeat = null;
+let onlineHost = false;
+let onlineGameActive = false;
+let reconnectToken = localStorage.getItem("mendicotReconnectToken") || null;
+
+function onlineMessage(text){
+  const el=document.getElementById("onlineHomeMessage");
+  if(el) el.textContent=text || "";
+}
+function connectSocket(){
+  if(socket && socket.connected) return;
+  if(typeof io!=="function"){
+    onlineMessage("Unable to load Socket.IO. Check your internet connection and refresh.");
+    return;
+  }
+  socket=io({transports:["websocket","polling"],reconnection:true,reconnectionAttempts:Infinity,reconnectionDelay:700,reconnectionDelayMax:5000});
+  socket.on("connect",()=>{
+    if(reconnectToken && onlineRoomCode){socket.emit("room:reconnect",{roomCode:onlineRoomCode,token:reconnectToken});}
+    else onlineMessage("Connected. Create a room or join with a room code.");
+  });
+  socket.on("connect_error",()=>onlineMessage("Connecting to game server…"));
+  socket.on("disconnect",()=>{
+    if(onlineGameActive){document.getElementById("status").textContent="Connection lost. Reconnecting… Your seat is reserved.";}
+    else onlineMessage("Connection lost. Reconnecting…");
+  });
+  socket.on("room:created",handleRoomJoined);
+  socket.on("room:joined",handleRoomJoined);
+  socket.on("room:lobby",renderLobby);
+  socket.on("game:started",payload=>{onlineGameActive=true;document.getElementById("lobby").classList.add("hidden");document.getElementById("home").classList.add("hidden");document.getElementById("game").classList.remove("hidden");applyOnlineSnapshot(payload);});
+  socket.on("game:state",applyOnlineSnapshot);
+  socket.on("room:error",payload=>{const msg=payload?.message || "Room error.";onlineMessage(msg);const lm=document.getElementById("lobbyMessage");if(lm)lm.textContent=msg;});
+  socket.on("game:error",payload=>{document.getElementById("message").textContent=payload?.message || "That move was not accepted.";});
+  socket.on("room:left",()=>{onlineRoomCode=null;localStorage.removeItem("mendicotRoomCode");onlineSeat=null;onlineHost=false;onlineGameActive=false;document.getElementById("lobby").classList.add("hidden");document.getElementById("game").classList.add("hidden");document.getElementById("home").classList.remove("hidden");});
+  socket.on("room:expired",()=>{onlineRoomCode=null;localStorage.removeItem("mendicotRoomCode");onlineGameActive=false;alert("The room has expired.");backHome();});
+  socket.on("game:finished",payload=>{applyOnlineSnapshot(payload.snapshot);showModal(payload.title,payload.details,[{text:"Return Home",action:leaveOnlineRoom}]);});
+}
+function handleRoomJoined(data){
+  onlineRoomCode=data.roomCode;onlinePlayerId=data.playerId;onlineSeat=data.seat;onlineHost=!!data.isHost;
+  reconnectToken=data.token;localStorage.setItem("mendicotReconnectToken",reconnectToken);localStorage.setItem("mendicotRoomCode",onlineRoomCode);
+  document.getElementById("home").classList.add("hidden");document.getElementById("game").classList.add("hidden");document.getElementById("lobby").classList.remove("hidden");
+  document.getElementById("roomCodeDisplay").textContent=onlineRoomCode;
+  document.getElementById("hostSettings").classList.toggle("hidden",!onlineHost);
+  if(onlineHost){document.getElementById("onlinePlayerCount").value=String(data.playerCount||4);document.getElementById("onlineTrumpMode").value=data.trumpMode||"closed";}
+  socket.emit("room:requestLobby",{roomCode:onlineRoomCode});
+}
+function renderLobby(data){
+  if(!data)return;
+  document.getElementById("roomCodeDisplay").textContent=data.roomCode;
+  document.getElementById("lobbyCount").textContent=data.players.length+" / "+data.playerCount+" players · "+Math.max(0,data.playerCount-data.players.length)+" seats remaining";
+  const host=data.players.find(p=>p.isHost);document.getElementById("lobbyHost").textContent="Host: "+(host?host.name:"—");
+  const list=document.getElementById("lobbyPlayers");list.innerHTML="";
+  data.players.forEach(p=>{const item=document.createElement("div");item.className="lobby-player"+(p.connected?"":" disconnected");const name=document.createElement("strong");name.textContent=p.name+(p.isHost?" 👑":"");const meta=document.createElement("small");meta.textContent="Seat "+(p.seat+1)+" · "+(p.connected?"Connected":"Disconnected · reconnecting");item.append(name,meta);list.appendChild(item);});
+  document.getElementById("lobbyMessage").textContent=data.started?"Game in progress.":(data.players.length===data.playerCount?"All seats filled. Host can start the game.":"Waiting for "+(data.playerCount-data.players.length)+" more player(s)…");
+  const start=document.getElementById("hostStartBtn");if(start)start.disabled=!onlineHost || data.started || data.players.length!==data.playerCount || data.players.some(p=>!p.connected);
+}
+function applyOnlineSnapshot(snap){
+  if(!snap)return;
+  onlineGameActive=true;
+  state={count:snap.playerCount,mode:"online",trumpMode:snap.trumpMode,players:snap.players.map(p=>({id:p.seat,name:p.name,team:p.team,hand:p.hand||[],handCount:p.handCount,isBot:false,connected:p.connected})),current:snap.current,trick:snap.trick,leadSuit:snap.leadSuit,trumpSuit:snap.trumpSuit,trumpEstablished:snap.trumpEstablished,hukumReveal:snap.hukumReveal,completedTricks:snap.completedTricks,scores:snap.scores,phase:snap.phase,ready:true,busy:false,lastTrickWinner:snap.lastTrickWinner,message:snap.message||""};
+  document.getElementById("lobby").classList.add("hidden");document.getElementById("home").classList.add("hidden");document.getElementById("game").classList.remove("hidden");
+  renderOnline();
+}
+function renderOnline(){
+  if(!state)return;
+  renderPlayers();renderScores();renderTrump();renderTrick();
+  const hand=document.getElementById("hand");hand.innerHTML="";
+  const heading=document.getElementById("handHeading");heading.textContent="Your Cards · Seat "+(onlineSeat+1);
+  const isTurn=state.current===onlineSeat && state.phase==="playing";
+  const own=state.players[onlineSeat]?.hand || [];
+  document.getElementById("message").textContent=isTurn?"Your turn — choose a card.":(state.phase==="trickComplete"?"Trick complete. The next trick will begin shortly.":"Waiting for "+(state.players[state.current]?.name||"player")+" to play.");
+  const legal=state.leadSuit?own.filter(c=>c.suit===state.leadSuit):own;
+  const playable=legal.length?legal:own;
+  [...own].sort((a,b)=>SUITS.findIndex(x=>x.symbol===a.suit)-SUITS.findIndex(x=>x.symbol===b.suit)||VALUE[b.rank]-VALUE[a.rank]).forEach(card=>{
+    const btn=document.createElement("button");btn.className="card "+card.color;btn.dataset.rank=card.rank;btn.dataset.suit=card.suit;btn.disabled=!isTurn||!playable.some(c=>c.id===card.id);
+    const r=document.createElement("span");r.className="rank";r.textContent=card.rank;const su=document.createElement("span");su.className="suit";su.textContent=card.suit;btn.append(r,su);btn.addEventListener("click",()=>{if(socket&&socket.connected)socket.emit("game:play",{roomCode:onlineRoomCode,cardId:card.id});else document.getElementById("message").textContent="Reconnecting to server…";});hand.appendChild(btn);
+  });
+  document.getElementById("actions").innerHTML="";
+  document.getElementById("roundInfo").textContent="Trick "+Math.min(state.completedTricks+1,totalTricks())+" of "+totalTricks();
+  document.getElementById("status").textContent=state.message+(state.players[onlineSeat]?.connected===false?" · Reconnecting…":"");
+  document.getElementById("newGameBtn").textContent="Leave Game";
+}
+function createOnlineRoom(){
+  const name=document.getElementById("onlineName").value.trim();if(!name){onlineMessage("Enter your player name first.");return;}
+  connectSocket();const send=()=>socket.emit("room:create",{name,playerCount:Number(document.getElementById("playerCount").value),trumpMode:document.getElementById("trumpMode").value,token:reconnectToken});
+  if(socket.connected)send();else socket.once("connect",send);
+}
+function joinOnlineRoom(){
+  const name=document.getElementById("onlineName").value.trim();const code=document.getElementById("roomCodeInput").value.trim().toUpperCase();if(!name){onlineMessage("Enter your player name first.");return;}if(!/^[A-Z0-9]{6}$/.test(code)){onlineMessage("Enter a valid 6-character room code.");return;}
+  connectSocket();const send=()=>socket.emit("room:join",{name,roomCode:code,token:reconnectToken});if(socket.connected)send();else socket.once("connect",send);
+}
+function leaveOnlineRoom(){if(socket&&onlineRoomCode)socket.emit("room:leave",{roomCode:onlineRoomCode});else backHome();}
+function startOnlineGame(){if(!onlineHost||!socket)return;socket.emit("room:start",{roomCode:onlineRoomCode,playerCount:Number(document.getElementById("onlinePlayerCount").value),trumpMode:document.getElementById("onlineTrumpMode").value});}
+function setOnlineModeUI(){const online=document.getElementById("gameMode").value==="online";document.getElementById("onlineSetup").classList.toggle("hidden",!online);document.getElementById("startBtn").classList.toggle("hidden",online);document.getElementById("trumpField").classList.toggle("hidden",online);document.getElementById("playerCount").parentElement.classList.toggle("hidden",online);if(online&&reconnectToken&&onlineRoomCode){onlineMessage("Reconnecting to your previous room…");connectSocket();}}
+
+// Keep existing bot/local handlers unchanged; route only Online mode to Socket.IO.
+document.getElementById("gameMode").addEventListener("change",setOnlineModeUI);
+document.getElementById("createRoomBtn").addEventListener("click",createOnlineRoom);
+document.getElementById("joinRoomBtn").addEventListener("click",joinOnlineRoom);
+document.getElementById("hostStartBtn").addEventListener("click",startOnlineGame);
+document.getElementById("leaveRoomBtn").addEventListener("click",leaveOnlineRoom);
+document.getElementById("startBtn").addEventListener("click",()=>{if(document.getElementById("gameMode").value!=="online")startGame();});
+document.getElementById("newGameBtn").addEventListener("click",()=>{if(onlineGameActive)leaveOnlineRoom();else backHome();});
+setOnlineModeUI();
+
+
+</script>
+
+</body>
+</html>
